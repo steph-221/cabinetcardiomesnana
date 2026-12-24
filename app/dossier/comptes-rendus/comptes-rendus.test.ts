@@ -126,7 +126,8 @@ describe("compatibilité PDF", () => {
     const { propre } = await import("../pdf");
     expect(propre("220 − âge")).toBe("220 - âge");
     expect(propre("103\u202f680 complexes")).toBe("103 680 complexes");
-  });
+    // Le premier import de @react-pdf/renderer dépasse parfois les 5 s par défaut (Windows)
+  }, 30_000);
 });
 
 describe("Holter", () => {
