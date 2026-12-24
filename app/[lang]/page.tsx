@@ -81,7 +81,7 @@ export default async function Accueil({ params }: PageProps<"/[lang]">) {
             <Image
               src={salleExamen}
               alt={t.accueil.photo}
-              priority
+              loading="eager"
               placeholder="blur"
               sizes="(min-width: 768px) 50vw, 100vw"
               className="aspect-[4/3] w-full object-cover"
