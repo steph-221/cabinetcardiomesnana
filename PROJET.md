@@ -33,7 +33,7 @@ Application du cabinet de cardiologie : dossier patient, consultation, ordonnanc
 ## Hébergement & déploiement
 - Hébergeur : Vercel, Neon
 - Vercel (déploiement auto sur push)
-- Déploiement : Push sur `main` : Vercel déploie ; CI GitHub (lint, tests, build) à chaque pull request
+- Déploiement : Push sur `main` : Vercel déploie ; CI GitHub (`.github/workflows/ci.yml` : lint, tests, build) à chaque pull request et push sur `main`
 
 ## Liens
 | Quoi | URL |
@@ -62,6 +62,6 @@ Aucun (déploiement par plateforme).
 ## Points d'attention
 - **Données médicales** (base Neon `cabinet-dossiers`) : aucune donnée réelle hors production, accès limité.
 - D'après le registre du 19/11 : `CRON_SECRET` absent sur Vercel, donc les deux crons (veille 02h, secrétariat 15h) renvoient 503 ; à re-vérifier.
-- D'après le registre : 2 tests échouent en local (fuseau horaire Casablanca) et les scripts guide ne passent pas le lint.
-- Le README est celui, par défaut, de create-next-app : à remplacer.
+- 2 tests échouent en local sous Windows (fuseau Casablanca : données tz de Node 2026b) mais passent en CI ; les scripts guide sont hors lint.
+- README réécrit le 24/12 (démarrage, noms des variables, déploiement).
 - `CRON_SECRET` posé en production le 23/11 (les deux crons répondent 401 sans jeton au lieu de 503) ; valeur non lisible dans Vercel : à régénérer depuis Bitwarden si une copie est voulue.
